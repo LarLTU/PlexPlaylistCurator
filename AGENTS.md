@@ -94,7 +94,8 @@ arriving mid-sync queues exactly one follow-up sync.
   via an axios interceptor; keep it that way and log `err.message`.
 - **Internal columns stay out of API responses**: `last_synced_queue`, `schedule_state`, `schedule_config` are
   stripped in `playlistRoutes`. The webhook secret is never returned by `GET /api/settings` (only
-  `hasWebhookSecret`; `GET /api/settings/webhook-secret` reveals it to a signed-in admin).
+  `hasWebhookSecret`; `GET /api/settings/webhook-secret` reveals it to a signed-in admin, or to anyone while no admin password is set, as
+  `requireAuth` is open then).
 - **Timestamps**: SQLite `CURRENT_TIMESTAMP` is UTC without a zone marker; the client must parse with
   `parseDbTimestamp()`, never `new Date(str)`.
 - **Schema changes** go in both `db/schema.ts` (fresh installs) and `db/index.ts` (additive `ALTER TABLE` in
@@ -109,7 +110,8 @@ documented or observed only through the mock.
   Parsed with multer; JSON and urlencoded bodies are accepted too.
 - **Plex strips the query string from webhook URLs** (verified). The secret therefore goes in the path:
   `POST /api/webhook/plex/<secret>` (header `X-Webhook-Secret` and `?secret=` still work for other callers).
-  The secret is checked before the body is parsed; rejections are recorded with the reason (lengths only).
+  The secret is checked before the multipart body Plex sends is parsed (JSON and form bodies are parsed for every
+  route before it); rejections are recorded with the reason (lengths only).
 - Plex sends **every** event (play, pause, resume, stop, scrobble, rate, library.new, library.on.deck, ...).
   Only `media.scrobble` (episode, ~90% watched) and matching `library.new` cause syncs. Other `library.*` events
   are dropped silently; everything else is recorded in Webhook activity (`webhook_events`, newest 200).
