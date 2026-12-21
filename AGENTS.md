@@ -139,7 +139,7 @@ documented or observed only through the mock.
 
 - Node 22 comes from nvm. On the default PATH, `node` may be `/exec-daemon/node`, and `npm install -g` then tries to write `/usr/lib/node_modules` (`EACCES`). Prepend nvm's `v22*/bin` before a global npm install. `npm ci` in this repo does not need that. `package.json` requires npm >= 11; the image's npm is 10 until that global install.
 - No Plex token or other secrets are required. Boot starts mock Plex on port 32498 (`node scripts/mock-plex.mjs`), the API on 32500, and the Vite dashboard on 5173 (`npm run dev`). Open http://localhost:5173. Vite binds IPv6 localhost only, so `http://127.0.0.1:5173` is connection refused. In Settings, set the Plex URL to `http://localhost:32498` and any token.
-- The e2e scripts are stateful. Give each run a fresh mock and a fresh `DATA_DIR` on a non-default port (see above). Do not point them at `./data` or the boot mock. `npx tsx` keeps running if only its parent is killed; stop the process that is listening.
+- The e2e scripts are stateful and the boot mock already holds 32498, so give each run a fresh mock on another port and point the scripts at it: `MOCK_PLEX_PORT=32497 node scripts/mock-plex.mjs`, then `MOCK_URL=http://localhost:32497 node scripts/e2e/rotation.mjs`. Run the app with a fresh `DATA_DIR` on port 32599 as in "Testing a change". Do not point them at `./data` or the boot mock. `npx tsx` keeps running if only its parent is killed; stop the process that is listening.
 
 ## Conventions
 
