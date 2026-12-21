@@ -194,7 +194,7 @@ npx tsc --noEmit -p tsconfig.server.json
 npm run dev
 ```
 
-No Plex server handy? `node scripts/mock-plex.mjs` starts a small mock Plex (three shows) to point the app at, and `scripts/e2e/` has end-to-end checks that run against it. The top of each script says how to run it.
+No Plex server handy? `node scripts/mock-plex.mjs` starts a small mock Plex (three shows) to point the app at, and `scripts/e2e/` has end-to-end checks that run against it. See [AGENTS.md](AGENTS.md) for the architecture and how to run them.
 
 ---
 

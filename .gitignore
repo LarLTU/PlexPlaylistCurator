@@ -7,7 +7,3 @@ data/
 
 # compare-engine.ts temp copy of the old engine (normally deleted automatically)
 scripts/.engine-*.tmp.ts
-
-# Private agent notes (kept in a separate private repo and linked in)
-/AGENTS.md
-/CLAUDE.md
